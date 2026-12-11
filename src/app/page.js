@@ -1,57 +1,71 @@
 // app/page.js
 import Link from "next/link";
-import { Coffee, LayoutDashboard, QrCode } from "lucide-react";
+import { Coffee, QrCode, Smartphone, Wallet } from "lucide-react";
 
-const TABLE_NUMBERS = ["01", "02", "03", "04", "05", "06", "07", "08", "09"];
+const STEPS = [
+  {
+    icon: QrCode,
+    title: "Scan the QR code",
+    text: "Find the QR code on your table and scan it with your phone camera.",
+  },
+  {
+    icon: Smartphone,
+    title: "Pick your coffee",
+    text: "Choose your drinks from the menu and tap Book Order.",
+  },
+  {
+    icon: Wallet,
+    title: "Enjoy & pay at the counter",
+    text: "We'll bring your order to your table. Pay when you're done.",
+  },
+];
 
-export default function HomePage() {
+export default function WelcomePage() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="glass-strong animate-rise w-full max-w-3xl p-8 sm:p-10">
-        <span className="chip chip-amber">
-          <Coffee className="h-3.5 w-3.5" />
-          Table QR Ordering
-        </span>
+    <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
+      <div className="glass-strong animate-rise w-full max-w-md p-8 text-center sm:p-10">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[1.7rem] bg-gradient-to-b from-amber-400 to-orange-600 text-white shadow-lg shadow-orange-700/30">
+          <Coffee className="h-10 w-10" />
+        </div>
 
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-          Coffee Shop
-          <br />
-          Order Management
+        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-ink">
+          Welcome
         </h1>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-          Customers scan a table QR code to book one active coffee order at a
-          time. The admin dashboard tracks live orders by table and unlocks the
-          table once payment is received.
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+          Order your coffee straight from your table. No waiting in line.
         </p>
 
-        <div className="mt-7">
-          <Link href="/admin" className="btn btn-primary px-6 py-3">
-            <LayoutDashboard className="h-4 w-4" />
-            Open Admin Dashboard
-          </Link>
-        </div>
+        <div className="divider my-7" />
 
-        <div className="divider mt-9" />
+        <ol className="space-y-3 text-left">
+          {STEPS.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="glass-subtle flex items-start gap-3.5 p-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-accent">
+                <Icon className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-ink">
+                  {i + 1}. {title}
+                </p>
+                <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">
+                  {text}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
 
-        <div className="mt-6">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-faint">
-            <QrCode className="h-4 w-4" />
-            Test customer pages · Tables 01–09
-          </div>
-
-          <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-9">
-            {TABLE_NUMBERS.map((num) => (
-              <Link
-                key={num}
-                href={`/order/${num}`}
-                className="glass-subtle glass-hover py-3 text-center text-sm font-semibold text-ink transition hover:text-accent"
-              >
-                T-{num}
-              </Link>
-            ))}
-          </div>
-        </div>
+        <p className="mt-7 text-xs text-ink-faint">
+          Please scan the QR code on your table to get started.
+        </p>
       </div>
+
+      <Link
+        href="/admin"
+        className="mt-6 text-xs font-medium text-ink-faint transition hover:text-accent"
+      >
+        Staff login
+      </Link>
     </main>
   );
 }
